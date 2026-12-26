@@ -1,0 +1,9 @@
+choice	option taken	place in the paper	effect on the main number of the other option
+Definition of "did not do better"	Score Diff (with ChatGPT minus without) of zero or less; ties count as not better	Page 7 (definition of Score Diff); heading of Table 4 Panel C, "Score Diff <= 0"; page 8; the authors' do-file	Strictly below zero: 40 of 121 (33.06 percent). One student scored the same with and without ChatGPT.
+Which set is "with ChatGPT"	Groups 1 and 4: set B with ChatGPT; groups 2 and 3: set A	Table 1 and page 6; the authors' do-file	Set A taken as "with ChatGPT" for every group: 40. Signs swapped: 81.
+Students counted	All 121 rows of the posted file, none dropped	Page 5 and Table 2 (121 students); the do-file drops no row	None: the file has 121 rows and no missing value
+Score of a task set	The authors' average out of 10 in the file (WritingSetAAverage10, WritingSetBAverage10)	Page 6: score out of 10, averaged over three experts	Not tried: the experts' separate marks are not in the file
+Precision	Scores as stored (double); the difference rounded to single precision, as Stata's gen does	Not stated; the do-file	None: the count in double precision is also 41
+Missing values	Treated as Stata does (a missing difference is never "<= 0")	Not stated; the do-file	None: no missing value in the file
+Math and data time with ChatGPT	As the posted do-file computes it: the set A time for every group	Table 3 Panel B and Table 5 Panel A; the do-file	Not the main number. With the set B time for groups 1 and 4 (the design of Table 1): mean time with ChatGPT 16.91 instead of the printed 17.27, Time Diff 1.36 instead of 0.99
+t-tests of page 8	Two-sample t-test with equal variances, two-sided, by the dummy Score Diff > 0	Page 8; the do-file (Stata ttest, default)	Not the main number

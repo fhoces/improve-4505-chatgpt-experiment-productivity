@@ -1,0 +1,58 @@
+place	key	printed	ours	rule	result
+Page 8 and Table 4 Panel C: students who did not do better (writing)	MAIN.count_le0	41	41	exact	passed
+Page 8 and Table 4 Panel A: number of students	MAIN.N	121	121	exact	passed
+Page 8 and abstract: share in percent	MAIN.share_pct	34	34	round0	passed
+Table 1: group sizes 1/2/3/4	T1.groups	21/34/44/22	21/34/44/22	exact	passed
+Table 4 Panel A: Score Diff, N	T4.A.Diff.N	121	121	exact	passed
+Table 4 Panel A: Score Diff, mean	T4.A.Diff.mean	0.43	0.43	round2	passed
+Table 4 Panel A: Score Diff, sd	T4.A.Diff.sd	1.98	1.98	round2	passed
+Table 4 Panel A: Score Diff, min	T4.A.Diff.min	-5.00	-5.00	round2	passed
+Table 4 Panel A: Score Diff, max	T4.A.Diff.max	5.17	5.17	round2	passed
+Table 4 Panel A: Time Diff, mean	T4.A.Diff_Time.mean	1.73	1.73	round2	passed
+Table 4 Panel A: Time Diff, sd	T4.A.Diff_Time.sd	3.43	3.43	round2	passed
+Table 4 Panel A: Time Diff, min	T4.A.Diff_Time.min	-9.00	-9.00	round2	passed
+Table 4 Panel A: Time Diff, max	T4.A.Diff_Time.max	13.00	13.00	round2	passed
+Table 4 Panel B: N	T4.B.N	80	80	exact	passed
+Table 4 Panel B: Male	T4.B.mean.Male	0.40	0.40	round2	passed
+Table 4 Panel B: CollegeYear	T4.B.mean.CollegeYear	3.34	3.34	round2	passed
+Table 4 Panel B: GPAX	T4.B.mean.GPAX	3.31	3.31	round2	passed
+Table 4 Panel B: Econometrics grade	T4.B.mean.EconoEncoded	2.91	2.91	round2	passed
+Table 4 Panel B: Reading	T4.B.mean.SelfReadingSkills	3.41	3.41	round2	passed
+Table 4 Panel B: Writing	T4.B.mean.SelfWritingSkills	3.05	3.05	round2	passed
+Table 4 Panel B: Math	T4.B.mean.SelfMathSkills	3.29	3.29	round2	passed
+Table 4 Panel B: Digital	T4.B.mean.SelfDigitalSkills	3.23	3.23	round2	passed
+Table 4 Panel C: Male	T4.C.mean.Male	0.29	0.29	round2	passed
+Table 4 Panel C: CollegeYear	T4.C.mean.CollegeYear	3.17	3.17	round2	passed
+Table 4 Panel C: GPAX	T4.C.mean.GPAX	3.34	3.34	round2	passed
+Table 4 Panel C: Econometrics grade	T4.C.mean.EconoEncoded	3.17	3.17	round2	passed
+Table 4 Panel C: Reading	T4.C.mean.SelfReadingSkills	3.56	3.56	round2	passed
+Table 4 Panel C: Writing	T4.C.mean.SelfWritingSkills	3.10	3.10	round2	passed
+Table 4 Panel C: Math	T4.C.mean.SelfMathSkills	3.20	3.20	round2	passed
+Table 4 Panel C: Digital	T4.C.mean.SelfDigitalSkills	3.15	3.15	round2	passed
+Page 8: t-test of econometrics grade significant at 10 percent	T4.ttest_p.EconoEncoded	0.10	0.0769	p<0.10	passed
+Page 8: t-test of GPAX not significant	T4.ttest_p.GPAX	0.10	0.6312	p>=0.10	passed
+Page 8: t-test of reading not significant	T4.ttest_p.SelfReadingSkills	0.10	0.3461	p>=0.10	passed
+Page 8: t-test of writing not significant	T4.ttest_p.SelfWritingSkills	0.10	0.7731	p>=0.10	passed
+Page 8: t-test of math not significant	T4.ttest_p.SelfMathSkills	0.10	0.6368	p>=0.10	passed
+Page 8: t-test of digital not significant	T4.ttest_p.SelfDigitalSkills	0.10	0.6751	p>=0.10	passed
+Table 3 Panel A: writing, no ChatGPT	T3.mean.W_NoChat	5.33	5.33	round2	passed
+Table 3 Panel A: writing, with ChatGPT	T3.mean.W_WithChat	5.75	5.75	round2	passed
+Table 3 Panel A: math and data, no ChatGPT	T3.mean.S_NoChat	3.09	3.09	round2	passed
+Table 3 Panel A: math and data, with ChatGPT	T3.mean.S_WithChat	4.74	4.74	round2	passed
+Table 3 Panel B: writing time, no ChatGPT	T3.mean.W_NoChat_Time	19.19	19.19	round2	passed
+Table 3 Panel B: writing time, with ChatGPT	T3.mean.W_WithChat_Time	17.46	17.46	round2	passed
+Table 3 Panel B: math time, no ChatGPT	T3.mean.S_NoChat_Time	18.26	18.26	round2	passed
+Table 3 Panel B: math time, with ChatGPT	T3.mean.S_WithChat_Time	17.27	17.27	round2	passed
+Page 8 and Table 5 Panel C: math and data, did not do better	T5.C.N	51	51	exact	passed
+Table 5 Panel A: math Score Diff, mean	T5.A.Diff.mean	1.65	1.65	round2	passed
+Table 5 Panel A: math Time Diff, mean	T5.A.Diff_Time.mean	0.99	0.99	round2	passed
+Table 2: Male	T2.mean.Male	0.36	0.36	round2	passed
+Table 2: GPAX	T2.mean.GPAX	3.32	3.32	round2	passed
+Table 2: Econometrics grade	T2.mean.EconoEncoded	3.00	3.00	round2	passed
+Table 2: Reading	T2.mean.SelfReadingSkills	3.46	3.46	round2	passed
+Table 2: Writing	T2.mean.SelfWritingSkills	3.07	3.07	round2	passed
+Table 2: Math	T2.mean.SelfMathSkills	3.26	3.26	round2	passed
+Table 2: Digital	T2.mean.SelfDigitalSkills	3.20	3.20	round2	passed
+Table 2 Panel B: never used ChatGPT, percent	T2.pct_never	6.61	6.61	round2	passed
+Must fail: Score Diff with signs swapped	FAIL.sign_flipped_le0	41	81	not	passed
+Must fail: set A taken as with ChatGPT for every group	FAIL.setA_always_with_le0	41	40	not	passed

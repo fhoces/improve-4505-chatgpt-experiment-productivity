@@ -1,0 +1,77 @@
+Frozen note, study 4505, "Experimenting with Generative AI: Does ChatGPT Really Increase Everyone's Productivity?"
+(Nakavachara, Potipiti, Chaiwat), arXiv 2403.01770 version 1, dated 29 February 2024.
+Written Sat 26 Dec 2026, 11:38 PST, BEFORE the data file was opened. Builder: Opus.
+
+MAIN NUMBER
+- 41 of 121 students (about 34 percent) did not do better in the writing analysis tasks with ChatGPT.
+  Place: page 8 of the paper ([the paper's sentence is left out of this public copy; it gives 41 of 121 students, about 34 percent, as not improved]),
+  Table 4, Panel C (Obs 41, "Students with Score Diff <= 0"), Panel A (Obs 121), and the abstract (34%).
+- Match rule: the count is exactly 41, the number of students is exactly 121, and 100*41/121 rounds to 34.
+
+INPUTS
+- "ALL Data for Analysis ID Anonymous.dta" (64,397 bytes, sha256 f67fe247...c08ac0) and "ChatGPTCode.do"
+  (15,620 bytes, sha256 fe1876e2...688), Mendeley Data, DOI 10.17632/svv3gs5yfv.1 (version 1, posted May 2024
+  by a co-author). Downloaded in the project lead's browser on 26 Dec 2026; sha256 equal to the Mendeley catalogue.
+- The do-file is dated 2024-04-28 in its first line. The do-file numbers its tables one lower than the paper
+  (its "Table 3: Further Results - Writing" is the paper's Table 4); that is read as a numbering shift only.
+
+DEFINITION (as the do-file does, and as page 7 of the paper says)
+- Score without ChatGPT (W_NoChat): WritingSetAAverage10 for groups 1 and 4, WritingSetBAverage10 for groups 2 and 3.
+- Score with ChatGPT (W_WithChat): WritingSetAAverage10 for groups 2 and 3, WritingSetBAverage10 for groups 1 and 4.
+  (Paper Table 1 and page 6: group 1 does writing set A without ChatGPT, then set B with it.)
+- Score Diff = W_WithChat - W_NoChat. "Did not do better" = Score Diff <= 0. Ties (Score Diff exactly 0) count as
+  "did not do better" (Panel C heading "Score Diff <= 0"; do-file `if W_Diff <= 0`; dummy = 1 only if W_Diff > 0).
+- No threshold other than zero.
+
+CHOICES LEFT OPEN, AND THE OPTION CHOSEN
+1. Sample: every row of the posted file; the do-file drops no row. Expected 121 rows. If the file has another number
+   of rows, that is reported and nothing is dropped to reach 121.
+2. Missing values: Stata treats a missing value as larger than any number. A student with a missing score gets a
+   missing Score Diff, which Stata counts as "> 0" for the dummy and leaves out of `if W_Diff <= 0`. Our code mirrors
+   Stata: missing is never counted among the "<= 0". The number of missing Score Diff values is printed.
+   A row with Group outside 1 to 4 keeps W_NoChat = W_WithChat = 0 in Stata (gen = 0, then replace if ...): mirrored.
+3. Precision: Stata `gen` makes a float (single precision) unless declared double. The scores are computed in
+   float32 when the source variables are stored as float, else in the stored precision; the sign test is done on that.
+   A float64 version of the count is printed as a diagnostic; the two must agree.
+4. Value labels: read with pandas.read_stata, codes kept apart from labels (convert_categoricals=False); Group is
+   used as its numeric code 1 to 4.
+5. Translation scope: the do-file's code for the paper's Tables 2, 3, 4 and 5 (summaries, differences, t-tests) is
+   translated to Python. Regressions (Tables 6 and 7 of the paper) and figures are not part of this build.
+   Every line of the do-file is translated as written, including any line that looks like a slip; a slip that
+   changes a printed number is reported as a diagnostic, not "fixed".
+
+OTHER CHECKS (printed in the paper; rule: rounds to the printed two decimals; counts exact)
+- Table 4 Panel A: Score Diff mean 0.43, sd 1.98, min -5.00, max 5.17 (N 121); Time Diff (no minus with) mean 1.73,
+  sd 3.43, min -9.00, max 13.00.
+- Table 4 Panel B (Score Diff > 0): N 80; means Male 0.40, CollegeYear 3.34, GPAX 3.31, Econometrics 2.91, Reading 3.41,
+  Writing 3.05, Math 3.29, Digital 3.23.
+- Table 4 Panel C (Score Diff <= 0): N 41; means Male 0.29, CollegeYear 3.17, GPAX 3.34, Econometrics 3.17, Reading 3.56,
+  Writing 3.10, Math 3.20, Digital 3.15.
+- Page 8: of the six t-tests (Stata `ttest x, by(W_Diff_Dummy)`, equal variances, two-sided), only the econometrics grade
+  is significant at 10 percent.
+- Table 3 Panel A: writing means 5.33 (no ChatGPT) and 5.75 (with); math & data 3.09 and 4.74.
+- Table 5 (math & data, not the headline): 51 of 121 with Score Diff <= 0; Score Diff mean 1.65; Time Diff mean 0.99.
+- Table 2: N 121; Male 0.36; GPAX 3.32; Econometrics grade 3.00 (letter grades coded as in the do-file); "Never used
+  ChatGPT" 6.61 percent. Table 1: group sizes 21, 34, 44, 22.
+
+TESTS THAT MUST FAIL (a wrong variant must not pass)
+- Strict "< 0" (ties counted as better) must give a count other than 41 if any tie exists; reported either way.
+- Swapping with and without (sign flipped) must not give 41.
+- Using set A as "with ChatGPT" for every group (ignoring the design) must not give 41.
+
+WHAT I HAD SEEN BEFORE FREEZING
+- The paper's printed numbers (Tables 1 to 5, pages 6 to 8), the census record of the study, and the full do-file.
+  Not the data: the .dta file was not opened, and nothing was run on it.
+
+LEVEL (by the round note's rule)
+- The file holds the experts' average score out of 10 for each task set ("Average10"), not the students' written
+  answers. Scores the authors made are processed data, so a match gives level 6, not 7. To be confirmed from the
+  variable list after opening (if the three experts' marks are there separately they are still the authors' scores).
+
+ADDED Sat 26 Dec 2026 11:40 PST, after the first run (nothing above was changed):
+- Forgotten detail on choice 3: the score variables are stored as double in the file, so W_NoChat and W_WithChat are
+  double (Stata's replace promotes the float made by gen = 0), and only W_Diff, made by gen, is float. Our code
+  follows that. The float64 count, printed as a diagnostic, is also 41.
+- On opening the file: 121 rows, no missing value in any variable, group sizes 21, 34, 44, 22. The file holds for each
+  student and task the item scores and their average out of 10 (the experts' marks, made by the authors), the times
+  and the questionnaire answers. No written answers of the students. Level by the rule: 6.
