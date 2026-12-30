@@ -5,8 +5,8 @@
 | Study | Experimenting with Generative AI: Does ChatGPT Really Increase Everyone's Productivity? |
 | Authors | Voraprapa Nakavachara, Tanapong Potipiti, Thanee Chaiwat, 2024 |
 | Version used | arXiv 2403.01770, version 1, dated 29 February 2024 (https://arxiv.org/abs/2403.01770). The later version (PIER Discussion Paper 229, January 2025) was not read. |
-| Census score before | 4 of 7: licensed software: needs Stata; a co-author posted the experiment's data for analysis and the Stata code at Mendeley Data in May 2024, under the study's title |
-| Census score after | 6 of 7: the authors' Stata code, translated to Python, runs on their posted data and gives the main number; marks "our translation", "the authors' processed data" |
+| Census score before | 3 of 6: licensed software: needs Stata; a co-author posted the experiment's data for analysis and the Stata code at Mendeley Data in May 2024, under the study's title |
+| Census score after | 5 of 6: the authors' Stata code, translated to Python, runs on their posted data and gives the main number; marks "our translation", "the authors' processed data" |
 | Date | 26 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.60 dollars at API list prices: 1.55 for the searches, the code and its checks and 2.05 for the second check and this repository |
